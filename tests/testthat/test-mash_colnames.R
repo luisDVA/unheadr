@@ -66,3 +66,24 @@ test_that("colwise filling leads to duplication of name fragments", {
     any(duplicated(name_fragments))
   )
 })
+
+test_that("name fragments containing 'NA' text are kept intact", {
+  lab_results <-
+    data.frame(
+      stringsAsFactors = FALSE,
+      X1 = c("DNA", "content", "1"),
+      X2 = c("RNA", NA, "2"),
+      X3 = c("Sample", "NAME", "3"),
+      X4 = c("CANADA", "pop", "4")
+    )
+  expect_equal(
+    names(mash_colnames(lab_results, n_name_rows = 2, keep_names = FALSE)),
+    c("DNA_content", "RNA", "Sample_NAME", "CANADA_pop")
+  )
+  expect_equal(
+    names(mash_colnames(lab_results,
+      n_name_rows = 2, keep_names = FALSE, sep = "."
+    )),
+    c("DNA.content", "RNA", "Sample.NAME", "CANADA.pop")
+  )
+})

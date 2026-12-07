@@ -116,20 +116,21 @@ mash_colnames <- function(df,
     long_namesdf <- dplyr::ungroup(long_namesdf_all)
   }
 
-  # Collapse the column names together into single elements
+  # Collapse the column names together into single elements, skipping NAs
   summrzddf <-
     dplyr::summarize(dplyr::group_by(long_namesdf, .data$col_pos),
-      values = paste0(.data$values, collapse = sep),
+      values = paste0(.data$values[!is.na(.data$values)], collapse = sep),
       .groups = "keep"
     )
 
   if (keep_names) {
-    summrzddf$headers <- var_names
-    summrzddf$values <- paste(summrzddf$headers, summrzddf$values, sep = sep)
-    summrzddf$headers <- NULL
+    summrzddf$values <- ifelse(summrzddf$values == "",
+      var_names,
+      paste(var_names, summrzddf$values, sep = sep)
+    )
   }
-  # Remove NAs
-  summrzddf$values <- gsub(paste0(NA,sep,"|",sep,NA), "", summrzddf$values)
+  # Columns without any name fragments
+  summrzddf$values[summrzddf$values == ""] <- "NA"
 
   # Pivot wide with the correct column order
   summrzddfwide <-

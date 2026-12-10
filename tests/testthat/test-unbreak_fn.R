@@ -14,6 +14,21 @@ test_that("0-row output when regex does not match", {
   )
 })
 
+test_that("newcol can be given as a string", {
+  df <- data.frame(
+    sciname = c("Homo", "sapiens", "Pan", "troglodytes"),
+    vals = 1:4, stringsAsFactors = FALSE
+  )
+  expect_identical(
+    unbreak_vals(df, "^[a-z]", sciname, "sciname_new"),
+    unbreak_vals(df, "^[a-z]", sciname, sciname_new)
+  )
+  expect_identical(
+    unbreak_vals(df, "^[a-z]", sciname, "sciname_new")$sciname_new,
+    c("Homo sapiens", "Pan troglodytes")
+  )
+})
+
 test_that("warning when slice_groups has a value", {
   df <- data.frame(
     groupvar = c("Grp a", "Grp", "b", "Grp c", "Grp d"),

@@ -49,3 +49,4 @@
 # unheadr 0.4.0.9000
 
 * `mash_colnames()` no longer mangles names that contain the letters "NA" next to the separator (e.g. "DNA_content" became "Dcontent"), and separators such as "." are no longer treated as regular expressions when dropping missing name fragments.
+* `unbreak_vals()` now accepts the name of the new variable as a string (`newcol = "new_name"`) as well as a bare name.

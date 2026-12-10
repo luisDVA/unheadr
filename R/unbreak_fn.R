@@ -52,7 +52,7 @@ unbreak_vals <- function(df, regex, ogcol, newcol, sep = " ", slice_groups) {
   # shuffle up
   matchedrows <-
     which(stringr::str_detect(dplyr::pull(dfind, {{ ogcol }}), regex))
-  newcolstr <- deparse(substitute(newcol))
+  newcolstr <- rlang::as_name(rlang::enquo(newcol))
   dfind[matchedrows - 1, newcolstr] <- dfind[matchedrows, newcolstr]
   # slice
   dfsliced <- dplyr::slice(dfind, -(which(stringr::str_detect({{ ogcol }}, stringr::regex(regex)))))

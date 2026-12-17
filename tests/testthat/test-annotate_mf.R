@@ -50,3 +50,12 @@ test_that("v0.2.2 formatting options are annotated", {
     )
   ))), 7)
 })
+
+test_that("default text color in Excel files is not annotated", {
+  ogsprdsht <- readxl::read_excel("./dog_test_excel.xlsx")
+  annot <- annotate_mf("./dog_test_excel.xlsx", orig = Task, new = Task_annotated)
+  expect_identical(
+    annot$Task_annotated,
+    paste0(c("(bold) ", "", "(color-FFED1C24) ", ""), ogsprdsht$Task)
+  )
+})

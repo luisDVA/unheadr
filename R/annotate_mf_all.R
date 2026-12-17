@@ -11,7 +11,8 @@
 #'   highlighting) are supported in this function. `sheets`, `skip`, and `range`
 #'   arguments for spreadsheet input are not supported. The hex8 code of the
 #'   fill color used for text color and cell highlighting is also appended in
-#'   the output. Ensure the data in the spreadsheet are rectangular before
+#'   the output. Text in the default color of the workbook is not annotated.
+#'   Ensure the data in the spreadsheet are rectangular before
 #'   running; this includes blank but formatted cells beyond the data rectangle.
 #'
 #' @examples
@@ -51,6 +52,8 @@ annotate_mf_all <- function(xlfilepath) {
   hl_color <- format_defs$local$fill$patternFill$fgColor$rgb
   strikethrough <- format_defs$local$font$strike
   text_clr <- format_defs$local$font$color$rgb
+  # text in the workbook's default color (first cell format) is not formatting
+  text_clr[text_clr %in% text_clr[1]] <- NA
   format_opts <- tibble::lst(
     bold, highlighted, hl_color, italic,
     strikethrough, text_clr, underlined

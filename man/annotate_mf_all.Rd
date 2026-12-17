@@ -22,7 +22,8 @@ text, italic, strikethrough, underline, double underline, and cell
 highlighting) are supported in this function. \code{sheets}, \code{skip}, and \code{range}
 arguments for spreadsheet input are not supported. The hex8 code of the
 fill color used for text color and cell highlighting is also appended in
-the output. Ensure the data in the spreadsheet are rectangular before
+the output. Text in the default color of the workbook is not annotated.
+Ensure the data in the spreadsheet are rectangular before
 running; this includes blank but formatted cells beyond the data rectangle.
 }
 \examples{

@@ -50,3 +50,4 @@
 
 * `mash_colnames()` no longer mangles names that contain the letters "NA" next to the separator (e.g. "DNA_content" became "Dcontent"), and separators such as "." are no longer treated as regular expressions when dropping missing name fragments.
 * `unbreak_vals()` now accepts the name of the new variable as a string (`newcol = "new_name"`) as well as a bare name.
+* `annotate_mf()` and `annotate_mf_all()` no longer annotate text in the default color of the workbook. Every cell in files created with Excel was annotated with "color-FF000000".
